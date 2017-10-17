@@ -24,7 +24,9 @@
     ERRCode_CID_EXIST   = 104  //账号以存在
     ERRCode_INSUF       = 105  //余额不足
     ERRCode_CID_NOEXIST = 106  //账号不存在
-    
+    ERRCode_CMD_ERROR   = 107  //命令字错误
+    ERRCode_TEL_NOEXIST = 108  //手机号码已经注册
+
 ## 命令字
     CMD_GET_REG_CODE       = 10000 //获取注册短信验证码
     CMD_GET_USER_TEL       = 10026 //通过手机号码获取用户简单信息
