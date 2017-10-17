@@ -16,6 +16,7 @@
     ERROR_IN_BLACKLIST        // 10- 在黑名单
     ERROR_NOT_WHITELIST       // 11- 不在白名单
     ERR_CID                   // 12- 账号异常
+    ERR_PKG                   // 13- 包体错误
 
     ErrCode_PASSWD      = 100  //密码和账号不匹配
     ErrCode_NET         = 101  //网络错误
