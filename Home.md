@@ -3,31 +3,38 @@
 [TOC]
 
 ## 错误码
-    ERROR_NONE                // 0- 无错误
-    ERROR_UNKNOWN             // 1- 未知错误
-    ERROR_SERVER_BUSY         // 2- 服务器繁忙
-    ERROR_CLIENT_BUG          // 3- 客户端请求数据包异常
-    ERROR_OUT_OF_REACH        // 4- 未能到达，权限不够
-    ERROR_TOUCH_TOP           // 5- 已到达最大值
-    ERROR_NO_DATA             // 6- 无可用数据返回
-    ERROR_TIMEOUT             // 7- 已过期
-    ERROR_OUT                 // 8- 要求离开
-    ERROR_ACCOUNT             // 9- 注册帐号已存在
-    ERROR_IN_BLACKLIST        // 10- 在黑名单
-    ERROR_NOT_WHITELIST       // 11- 不在白名单
-    ERR_CID                   // 12- 账号异常
-    ERR_PKG                   // 13- 包体错误
 
-    ErrCode_PASSWD      = 100  //密码和账号不匹配
-    ErrCode_NET         = 101  //网络错误
-    ErrCode_SYS         = 102  //系统错误
-    ErrCode_TIMEOUT     = 103  //处理超时
-    ERRCode_CID_EXIST   = 104  //账号以存在
-    ERRCode_INSUF       = 105  //余额不足
-    ERRCode_CID_NOEXIST = 106  //账号不存在
-    ERRCode_CMD_ERROR   = 107  //命令字错误
-    ERRCode_TEL_NOEXIST = 108  //手机号码已经注册
+```
+ERROR_NONE                // 0- 无错误
+ERROR_UNKNOWN             // 1- 未知错误
+ERROR_SERVER_BUSY         // 2- 服务器繁忙
+ERROR_CLIENT_BUG          // 3- 客户端请求数据包异常
+ERROR_OUT_OF_REACH        // 4- 未能到达，权限不够
+ERROR_TOUCH_TOP           // 5- 已到达最大值
+ERROR_NO_DATA             // 6- 无可用数据返回
+ERROR_TIMEOUT             // 7- 已过期
+ERROR_OUT                 // 8- 要求离开
+ERROR_ACCOUNT             // 9- 注册帐号已存在
+ERROR_IN_BLACKLIST        // 10- 在黑名单
+ERROR_NOT_WHITELIST       // 11- 不在白名单
+ERR_CID                   // 12- 账号异常
+ERR_PKG                   // 13- 包体错误
 
+ErrCode_PASSWD      = 100  //密码和账号不匹配
+ErrCode_NET         = 101  //网络错误
+ErrCode_SYS         = 102  //系统错误
+ErrCode_TIMEOUT     = 103  //处理超时
+ERRCode_CID_EXIST   = 104  //账号以存在
+ERRCode_INSUF       = 105  //余额不足
+ERRCode_CID_NOEXIST = 106  //账号不存在
+ERRCode_CMD_ERROR   = 107  //命令字错误
+ERRCode_TEL_NOEXIST = 108  //手机号码已经注册
+ERRCode_TEL_NOEXIST = 109  //手机验证码错误
+ERRCode_TEL_NOEXIST = 110  //手机号码非法
+ERRCode_TEL_NOEXIST = 111  //手机号码与密码不匹配
+```
+
+    
 ## 命令字
     CMD_GET_REG_CODE       = 10000 //获取注册短信验证码
     CMD_GET_USER_TEL       = 10026 //通过手机号码获取用户简单信息
@@ -198,12 +205,14 @@ X-SID  登录成功后返回的session 信息， 登录前的请求可以忽略
 ```
 {
     "tel":"+8613000000000"
+    "type": 1/2
 }
 ```
 
 字段 | 类型 | 描述
 ---|---|---
 tel | String | 注册的手机号码
+type | Int | 获取验证码的作用1-注册 2-重置密码
 
 ##### 响应
 
@@ -1030,5 +1039,49 @@ errmsg | String | 错误信息
 
 ### 消息相关
 #### 单聊时序
+```
+    sequenceDiagram
+participant A as  ClientA
+participant B as  Chat Server
+participant C as  ClientB
+A->>B: 30101
+Note right of A: 用户A向B发消息，消息发到server
+B-->>A:  
+Note right of A: server 给A 的回执
+B->>C: 
+Note right of B: server 转发给B
+C-->>B: 
+Note right of B: B 给 Sever 的回执
+B->>C: 30201 收到回执
+```
 #### 群聊时序
+```
+    sequenceDiagram
+participant A as  群成员A
+participant B as  群 Server
+participant C as  群成员B
+A->>B: 30102
+Note right of A: 用户A向群发消息，消息发到群server
+B-->>A:  
+Note right of A: 群server 给A 的回执
+B->>C: 
+Note right of B: 群server 转发给B
+C-->>B: 
+Note right of B: B 给 群Sever 的回执
+B->>C:  收到回执
+```
+
+
 #### 系统消息时序
+```
+    sequenceDiagram
+
+participant B as  Server
+participant C as  用户B
+
+B->>C: 
+Note right of B: server 给BPUSH 一条群消息
+C-->>B: 
+Note right of B: B 给 群Sever 的回执
+B->>C:  收到回执
+```
